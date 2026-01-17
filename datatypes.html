@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Python Data Types</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #f4f4f4;
+    }
+    h1, h2 {
+      color: #444;
+    }
+    .example-box {
+      background-color: #e7f3fe;
+      border-left: 6px solid #2196F3;
+      padding: 16px;
+      margin: 20px 0;
+    }
+    code {
+      background-color: #eee;
+      padding: 2px 4px;
+      font-family: Consolas, monospace;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+    }
+    th {
+      background-color: #2196F3;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Python Data Types</h1>
+  <p>Variables can store data of different types, and different types can do different things.</p>
+
+  <h2>Built-in Data Types</h2>
+  <p>In Python, the following data types are built-in by default:</p>
+  <ul>
+    <li>Text Type: <code>str</code></li>
+    <li>Numeric Types: <code>int</code>, <code>float</code>, <code>complex</code></li>
+    <li>Sequence Types: <code>list</code>, <code>tuple</code>, <code>range</code></li>
+    <li>Mapping Type: <code>dict</code></li>
+    <li>Set Types: <code>set</code>, <code>frozenset</code></li>
+    <li>Boolean Type: <code>bool</code></li>
+    <li>Binary Types: <code>bytes</code>, <code>bytearray</code>, <code>memoryview</code></li>
+    <li>None Type: <code>NoneType</code></li>
+  </ul>
+
+  <h2>Getting the Data Type</h2>
+  <p>You can get the data type of any object by using the <code>type()</code> function:</p>
+
+  <div class="example-box">
+    <h3>Example</h3>
+    <code>
+      x = 5<br>
+      print(type(x))
+    </code>
+  </div>
+
+  <h2>Setting the Data Type</h2>
+  <p>In Python, the data type is set when you assign a value to a variable:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Example</th>
+        <th>Data Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>x = "Hello World"</code></td><td><code>str</code></td></tr>
+      <tr><td><code>x = 20</code></td><td><code>int</code></td></tr>
+      <tr><td><code>x = 20.5</code></td><td><code>float</code></td></tr>
+      <tr><td><code>x = 1j</code></td><td><code>complex</code></td></tr>
+      <tr><td><code>x = ["apple", "banana", "cherry"]</code></td><td><code>list</code></td></tr>
+      <tr><td><code>x = ("apple", "banana", "cherry")</code></td><td><code>tuple</code></td></tr>
+      <tr><td><code>x = range(6)</code></td><td><code>range</code></td></tr>
+      <tr><td><code>x = {"name": "John", "age": 36}</code></td><td><code>dict</code></td></tr>
+      <tr><td><code>x = {"apple", "banana", "cherry"}</code></td><td><code>set</code></td></tr>
+      <tr><td><code>x = frozenset({"apple", "banana", "cherry"})</code></td><td><code>frozenset</code></td></tr>
+      <tr><td><code>x = True</code></td><td><code>bool</code></td></tr>
+      <tr><td><code>x = b"Hello"</code></td><td><code>bytes</code></td></tr>
+      <tr><td><code>x = bytearray(5)</code></td><td><code>bytearray</code></td></tr>
+      <tr><td><code>x = memoryview(bytes(5))</code></td><td><code>memoryview</code></td></tr>
+      <tr><td><code>x = None</code></td><td><code>NoneType</code></td></tr>
+    </tbody>
+  </table>
+<a href="dataexer.html" class="try-button">Try an Exercise</a>
+</body>
+</html>

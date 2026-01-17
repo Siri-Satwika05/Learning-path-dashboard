@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Python Syntax</title>
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #38458a; /* NEW BACKGROUND COLOR */
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+      background-color: white;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    h1, h2 {
+      color: #a704aa;
+    }
+    p {
+      font-size: 18px;
+    }
+    .example {
+      background-color: #e7e9eb;
+      padding: 15px;
+      border-left: 4px solid #0423aa;
+      margin: 20px 0;
+    }
+    .output {
+      background-color: black;
+      color: white;
+      padding: 15px;
+      font-family: monospace;
+    }
+    .note {
+      background-color: #ffffcc;
+      padding: 15px;
+      border-left: 6px solid #ffeb3b;
+      margin: 20px 0;
+    }
+    .try-button {
+      background-color: #04AA6D;
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      display: inline-block;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+    .try-button:hover {
+      background-color: #037e52;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Python Syntax</h1>
+    <p>Python syntax can be executed by writing directly in the Command Line:</p>
+    
+    <div class="example">
+      <code>>>> print("Hello, World!")</code>
+    </div>
+
+    <p>Or by creating a Python file on the server, using the <code>.py</code> file extension, and running it:</p>
+
+    <div class="example">
+      <code>print("Hello, World!")</code>
+    </div>
+
+   
+
+    <h2>Python Indentation</h2>
+    <p>Indentation refers to the spaces at the beginning of a code line.</p>
+    <p>Where in other programming languages the indentation in code is for readability only, the indentation in Python is very important.</p>
+
+    <div class="example">
+      <code>if 5 > 2:<br>&nbsp;&nbsp;print("Five is greater than two!")</code>
+    </div>
+
+    <h2>Python will give you an error if you skip the indentation:</h2>
+    <div class="example">
+      <code>if 5 > 2:<br>print("Five is greater than two!")</code>
+    </div>
+
+    <div class="output">
+      IndentationError: expected an indented block
+    </div>
+
+    <div class="note">
+      <strong>Note:</strong> The number of spaces is up to you as a programmer, but it has to be at least one.
+    </div>
+
+    <h2>Python Variables</h2>
+    <p>Python has no command for declaring a variable.</p>
+    <p>A variable is created the moment you first assign a value to it.</p>
+
+    <div class="example">
+      <code>x = 5<br>y = "Hello, World!"<br>print(x)<br>print(y)</code>
+    </div>
+
+    
+  </div>
+</body>
+</html>

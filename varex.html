@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Python Variables Exercises</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 40px 20px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #04AA6D;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    .question {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    .code-box {
+      background-color: #e7f3ec;
+      border-left: 4px solid #04AA6D;
+      padding: 20px;
+      font-family: monospace;
+      font-size: 16px;
+      white-space: pre-wrap;
+    }
+    .input-field {
+      width: 150px;
+      padding: 5px;
+      font-family: monospace;
+      font-size: 16px;
+    }
+    .check-btn, .next-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #04AA6D;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+    .check-btn:hover, .next-btn:hover {
+      background-color: #037e52;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    /* 🎯 Analysis Meter */
+    .meter-container {
+      margin-top: 30px;
+    }
+    .meter {
+      height: 25px;
+      background: #ddd;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background-color: #04AA6D;
+      text-align: center;
+      line-height: 25px;
+      color: white;
+      font-weight: bold;
+      transition: width 0.4s ease-in-out;
+    }
+    #meter-text {
+      margin-top: 10px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Python Variables Exercise</h1>
+    <p class="question" id="question-text"></p>
+
+    <div class="code-box" id="code-box">
+      <input type="text" id="answer" class="input-field">
+    </div>
+
+    <button class="check-btn" onclick="checkAnswer()">Check Answer</button>
+    <button class="next-btn" onclick="nextQuestion()">Next Question</button>
+    <div class="result" id="result"></div>
+
+    <!-- 📊 Analysis Meter -->
+    <div class="meter-container">
+      <div class="meter">
+        <span id="meter-bar">0%</span>
+      </div>
+      <div id="meter-text">Accuracy: 0%</div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: '1. Fill in the blank to create a variable named carname and assign it the value "Volvo":',
+        before: '',
+        after: ' = "Volvo"',
+        answer: 'carname'
+      },
+      {
+        question: '2. Assign the value 50 to a variable named x:',
+        before: '',
+        after: '',
+        answer: 'x = 50'
+      },
+      {
+        question: '3. Create a variable y and assign it the value 100:',
+        before: '',
+        after: '',
+        answer: 'y = 100'
+      },
+      {
+        question: '4. Assign the value "John" to the variable name:',
+        before: '',
+        after: '',
+        answer: 'name = "John"'
+      }
+    ];
+
+    let current = 0;
+    let correctAnswers = 0;
+    let answeredCorrectly = false;
+
+    function loadQuestion() {
+      const q = questions[current];
+      document.getElementById("question-text").textContent = q.question;
+
+      const codeBox = document.getElementById("code-box");
+      if (q.before || q.after) {
+        codeBox.innerHTML = `${q.before}<input type="text" id="answer" class="input-field">${q.after}`;
+      } else {
+        codeBox.innerHTML = `<input type="text" id="answer" class="input-field" style="width: 100%;">`;
+      }
+
+      document.getElementById("result").textContent = '';
+      answeredCorrectly = false;
+    }
+
+    function updateMeter() {
+      const percent = Math.round((correctAnswers / questions.length) * 100);
+      const meterBar = document.getElementById("meter-bar");
+      const meterText = document.getElementById("meter-text");
+
+      meterBar.style.width = percent + "%";
+      meterBar.textContent = percent + "%";
+      meterText.textContent = `Accuracy: ${percent}%`;
+    }
+
+    function checkAnswer() {
+      const input = document.getElementById("answer").value.trim();
+      const correct = questions[current].answer;
+      const result = document.getElementById("result");
+
+      if (input === correct) {
+        if (!answeredCorrectly) {
+          correctAnswers++;
+          updateMeter();
+          answeredCorrectly = true;
+        }
+        result.style.color = "green";
+        result.textContent = "Correct! ✅";
+      } else {
+        result.style.color = "red";
+        result.textContent = `Incorrect. Try again!`;
+      }
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current >= questions.length) {
+        fetch("http://localhost:5000/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ correct: correctAnswers, total: questions.length }),
+        })
+        .then(res => res.json())
+        .then(data => {
+          const img = document.createElement("img");
+          img.src = "http://localhost:5000/analysis";
+          img.alt = "Quiz Analysis";
+          img.style.marginTop = "20px";
+          img.style.width = "100%";
+          document.querySelector(".container").appendChild(img);
+        });
+
+        document.getElementById("question-text").textContent = "🎉 You've completed all the questions!";
+        document.getElementById("code-box").innerHTML = "";
+        document.querySelector(".check-btn").style.display = "none";
+        document.querySelector(".next-btn").style.display = "none";
+        document.getElementById("result").textContent = "";
+      } else {
+        loadQuestion();
+      }
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>

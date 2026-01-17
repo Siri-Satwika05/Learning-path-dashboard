@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Python Topics</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 36px;
+      color: #04AA6D;
+      margin-bottom: 30px;
+    }
+    .button-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .topic-button {
+      background-color: #04AA6D;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      min-width: 180px;
+    }
+    .topic-button:hover {
+      background-color: #037e52;
+    }
+
+    @media (max-width: 600px) {
+      .topic-button {
+        font-size: 16px;
+        padding: 12px 20px;
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Explore Python Topics</h1>
+    <div class="button-grid">
+  
+      <button class="topic-button" onclick="location.href='variables.html'">Variables</button>
+      <button class="topic-button" onclick="location.href='datatypes.html'">Data Types</button>
+      <button class="topic-button" onclick="location.href='strings.html'">Strings</button>
+      <button class="topic-button" onclick="location.href='ifelse.html'">If...Else</button>
+      <button class="topic-button" onclick="location.href='whileloop.html'">While Loop</button>
+      <button class="topic-button" onclick="location.href='forloop.html'">For Loop</button>
+    </div>
+  </div>
+</body>
+</html>

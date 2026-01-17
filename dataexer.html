@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Python Data Types Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f9f9f9;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    .question {
+      background-color: #fff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 6px solid #4CAF50;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .question pre {
+      background-color: #eee;
+      padding: 10px;
+      overflow-x: auto;
+    }
+
+    select, button {
+      padding: 8px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    #submit-all {
+      padding: 12px 24px;
+      font-size: 18px;
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 30px;
+    }
+
+    #analysis {
+      margin-top: 30px;
+    }
+
+    .meter {
+      height: 25px;
+      background: #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .meter > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background-color: #4CAF50;
+      text-align: center;
+      line-height: 25px;
+      color: white;
+      font-weight: bold;
+    }
+
+    #score-text {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Python Data Types - Quiz</h1>
+
+  <div class="question">
+    <p><strong>Question 1:</strong> What data type is this?</p>
+    <pre>
+x = 5
+print(type(x))
+    </pre>
+    <select id="q1">
+      <option value="">Select an answer</option>
+      <option value="str">str</option>
+      <option value="int">int</option>
+      <option value="list">list</option>
+    </select>
+    <div id="res_q1" class="result"></div>
+  </div>
+
+  <div class="question">
+    <p><strong>Question 2:</strong> What data type is this?</p>
+    <pre>
+x = ["apple", "banana", "cherry"]
+print(type(x))
+    </pre>
+    <select id="q2">
+      <option value="">Select an answer</option>
+      <option value="tuple">tuple</option>
+      <option value="list">list</option>
+      <option value="dict">dict</option>
+    </select>
+    <div id="res_q2" class="result"></div>
+  </div>
+
+  <div class="question">
+    <p><strong>Question 3:</strong> What data type is this?</p>
+    <pre>
+x = ("apple", "banana", "cherry")
+print(type(x))
+    </pre>
+    <select id="q3">
+      <option value="">Select an answer</option>
+      <option value="list">list</option>
+      <option value="tuple">tuple</option>
+      <option value="set">set</option>
+    </select>
+    <div id="res_q3" class="result"></div>
+  </div>
+
+  <div class="question">
+    <p><strong>Question 4:</strong> What data type is this?</p>
+    <pre>
+x = {"name": "John", "age": 30}
+print(type(x))
+    </pre>
+    <select id="q4">
+      <option value="">Select an answer</option>
+      <option value="dict">dict</option>
+      <option value="set">set</option>
+      <option value="list">list</option>
+    </select>
+    <div id="res_q4" class="result"></div>
+  </div>
+
+  <div class="question">
+    <p><strong>Question 5:</strong> What data type is this?</p>
+    <pre>
+x = True
+print(type(x))
+    </pre>
+    <select id="q5">
+      <option value="">Select an answer</option>
+      <option value="bool">bool</option>
+      <option value="int">int</option>
+      <option value="str">str</option>
+    </select>
+    <div id="res_q5" class="result"></div>
+  </div>
+
+  <button id="submit-all" onclick="submitQuiz()">Submit All</button>
+
+  <div id="analysis">
+    <h2>Analysis Meter</h2>
+    <div class="meter"><span id="meter-bar">0%</span></div>
+    <div id="score-text"></div>
+  </div>
+
+  <script>
+    const answers = {
+      q1: "int",
+      q2: "list",
+      q3: "tuple",
+      q4: "dict",
+      q5: "bool"
+    };
+
+    function submitQuiz() {
+      let correct = 0;
+      const total = Object.keys(answers).length;
+
+      for (let q in answers) {
+        const selected = document.getElementById(q).value;
+        const result = document.getElementById("res_" + q);
+        if (selected === "") {
+          result.innerText = "Please select an answer.";
+          result.style.color = "orange";
+        } else if (selected === answers[q]) {
+          result.innerText = "Correct!";
+          result.style.color = "green";
+          correct++;
+        } else {
+          result.innerText = "Incorrect.";
+          result.style.color = "red";
+        }
+      }
+
+      const percentage = Math.round((correct / total) * 100);
+      const meter = document.getElementById("meter-bar");
+      meter.style.width = percentage + "%";
+      meter.innerText = percentage + "%";
+
+      const scoreText = document.getElementById("score-text");
+      scoreText.innerText = `You got ${correct} out of ${total} correct (${percentage}%).`;
+    }
+  </script>
+
+</body>
+</html>

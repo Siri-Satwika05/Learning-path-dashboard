@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn to Code</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #000000;
+      --navbar-color: #282A35;
+      --hero-bg: #D9EEE1;
+      --course-bg: #F1F1F1;
+      --button-bg: #04AA6D;
+      --button-hover: #037e52;
+    }
+    [data-theme="dark"] {
+      --bg-color: #121212;
+      --text-color: #ffffff;
+      --navbar-color: #1f1f1f;
+      --hero-bg: #1e2d24;
+      --course-bg: #1a1a1a;
+      --button-bg: #04AA6D;
+      --button-hover: #037e52;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .navbar {
+      background-color: var(--navbar-color);
+      overflow: hidden;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .navbar a {
+      color: white;
+      text-align: center;
+      padding: 12px 16px;
+      text-decoration: none;
+      font-size: 17px;
+    }
+    .navbar a:hover {
+      background-color: var(--button-bg);
+      color: white;
+    }
+    .theme-toggle {
+      cursor: pointer;
+      background-color: var(--button-bg);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+    }
+    .search-input {
+      padding: 8px;
+      border-radius: 4px;
+      border: none;
+      font-size: 16px;
+    }
+    .hero {
+      background-color: var(--hero-bg);
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .hero h1 {
+      font-size: 50px;
+    }
+    .hero p {
+      font-size: 20px;
+    }
+    .courses {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 20px;
+      background-color: var(--course-bg);
+    }
+    .course-box {
+      background-color: white;
+      padding: 20px;
+      width: 250px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .course-box h2 {
+      color: var(--button-bg);
+    }
+    .course-box a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 15px;
+      background-color: var(--button-bg);
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .course-box a:hover {
+      background-color: var(--button-hover);
+    }
+    .info-section, .quiz-section {
+      padding: 40px 20px;
+      max-width: 800px;
+      margin: auto;
+      font-size: 24px;
+      line-height: 1.8;
+    }
+    .info-section h3, .quiz-section h3 {
+      color: var(--button-bg);
+      font-size: 32px;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question p {
+      margin: 0 0 10px;
+    }
+    .question label {
+      display: block;
+      margin-bottom: 5px;
+    }
+    footer {
+      background-color: var(--navbar-color);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-left, .nav-right {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .course-box {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-left">
+      <a href="#">Home</a>
+      <a href="#html-info">HTML</a>
+      <a href="#css-info">CSS</a>
+      <a href="#js-info">JavaScript</a>
+      <a href="#python-info">Python</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+    <div class="nav-right">
+      <input type="text" class="search-input" placeholder="Search...">
+      <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Learn to Code</h1>
+    <p>With the best resources for web development and more.</p>
+  </div>
+
+  <div class="courses">
+    <div class="course-box">
+      <h2>HTML</h2>
+      <p>The language for building web pages</p>
+      <a href="#html-info">Learn HTML</a>
+    </div>
+    <div class="course-box">
+      <h2>CSS</h2>
+      <p>The language for styling web pages</p>
+      <a href="#css-info">Learn CSS</a>
+    </div>
+    <div class="course-box">
+      <h2>JavaScript</h2>
+      <p>The language for programming web pages</p>
+      <a href="#js-info">Learn JavaScript</a>
+    </div>
+    <div class="course-box">
+      <h2>Python</h2>
+      <p>The language for back-end development</p>
+      <a href="python_topics.html">Learn Python</a>
+
+    </div>
+    
+    <div class="course-box">
+      <h2>Quiz</h2>
+      <p>Test your knowledge with a quick quiz</p>
+      <a href="#quiz">Take Quiz</a>
+    </div>
+  </div>
+
+  <div class="info-section" id="html-info">
+    <h3>HTML Basics</h3>
+    <p>HTML (HyperText Markup Language) is the standard language for creating web pages. It describes the structure of a web page using markup.</p>
+  </div>
+  <div class="info-section" id="css-info">
+    <h3>CSS Basics</h3>
+    <p>CSS (Cascading Style Sheets) describes how HTML elements are to be displayed. It can control layout, colors, fonts, and more.</p>
+  </div>
+  <div class="info-section" id="js-info">
+    <h3>JavaScript Basics</h3>
+    <p>JavaScript is a scripting language that enables interactive web pages. It allows dynamic content updates, control multimedia, and animate images.</p>
+  </div>
+  <div class="info-section" id="python-info">
+    <h3>Python Basics</h3>
+    <p>Python is a powerful, easy-to-learn programming language. It is widely used for web development, data analysis, AI, and more.</p>
+    <p>To dive deeper into Python, <a href="https://www.w3schools.com/python/default.asp" target="_blank" style="color: var(--button-bg); font-weight: bold;">click here to explore detailed tutorials</a>.</p>
+  </div>
+
+  <div class="quiz-section" id="quiz">
+    <h3>Quick Quiz</h3>
+    <div class="question">
+      <p>1. What does HTML stand for?</p>
+      <label><input type="radio" name="q1"> Hyper Text Markup Language</label>
+      <label><input type="radio" name="q1"> Home Tool Markup Language</label>
+    </div>
+    <div class="question">
+      <p>2. Which language is used to style web pages?</p>
+      <label><input type="radio" name="q2"> HTML</label>
+      <label><input type="radio" name="q2"> CSS</label>
+    </div>
+    <div class="question">
+      <p>3. Which language runs in the browser?</p>
+      <label><input type="radio" name="q3"> JavaScript</label>
+      <label><input type="radio" name="q3"> Python</label>
+    </div>
+    <div class="question">
+      <p>4. Python is commonly used for?</p>
+      <label><input type="radio" name="q4"> Web Development</label>
+      <label><input type="radio" name="q4"> Data Science</label>
+      <label><input type="radio" name="q4"> Both</label>
+    </div>
+  </div>
+
+  <footer>
+    <p>Learn to Code - Practice and grow your skills</p>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const currentTheme = document.body.getAttribute("data-theme");
+      if (currentTheme === "dark") {
+        document.body.removeAttribute("data-theme");
+      } else {
+        document.body.setAttribute("data-theme", "dark");
+      }
+    }
+
+  </script>
+</body>
+</html>
